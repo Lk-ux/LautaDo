@@ -141,7 +141,7 @@ Never publish:
 - Serial numbers, unique marks, contents, or other details deliberately reserved for ownership verification.
 - Unredacted images containing sensitive personal data.
 
-Images must be validated by actual file type, size-limited, re-encoded where feasible, and served without exposing storage credentials. Private evidence must not be stored in a public bucket.
+Images must be validated by actual file type, size-limited, and processed server-side before they are served. Normalize/re-encode images and strip EXIF and all other embedded metadata, including GPS coordinates and device information, from both listing photos and evidence images unless a documented, narrowly justified exception is approved. Serve only processed outputs; original uploads must never be publicly accessible through a storage URL. Private evidence must not be stored in a public bucket. Add an automated test that uploads an image containing EXIF GPS/device metadata and verifies that the publicly served processed image contains none of that metadata.
 
 ## 6. Matching
 
@@ -177,6 +177,15 @@ Weights and thresholds are configuration, not hard-coded assumptions. Evaluate p
 - Provide claim-scoped text communication rather than exposing personal contact details or building a general-purpose chat system.
 - Add rate limits, report/claim abuse controls, blocking or moderation tools, and an appeal/report path.
 - Avoid public trust scores that could be gamed or unfairly stigmatize users.
+
+### Claim lifecycle and competing claims
+
+- Allow multiple pending claims for a found report, but permit at most one claim in the `accepted` state at any time.
+- Enforce this invariant in PostgreSQL with a partial unique index on the found-report identifier for rows whose status is `accepted`; application-level checks alone are insufficient.
+- Accept a claim in a database transaction that rechecks eligibility and updates the claim atomically. Concurrent attempts must result in exactly one success; the losing attempt receives a clear conflict response and leaves all claim/report state unchanged.
+- Define and validate allowed transitions (for example: `pending` to `accepted`, `rejected`, or `withdrawn`; `accepted` to `withdrawn` only through an explicit, audited action when the handover will not proceed). Do not permit arbitrary status updates.
+- When an accepted claim is withdrawn, record the actor, timestamp, and reason, then explicitly return the report/claim workflow to a state in which another pending claim may be reviewed. Preserve the audit history.
+- Notify affected parties when a competing claim is no longer eligible for acceptance. Do not automatically reject pending claims merely because another claim was accepted; make their status and next steps clear to the finder.
 
 ## 8. Handover safety and custody
 
@@ -272,7 +281,7 @@ Keep the initial schema relational and modest. Exact columns and constraints wil
 - **report_private_details:** report ID, owner/reporter ID, private distinguishing details; strict row-level access.
 - **report_photos:** report ID, storage object key, visibility, uploader ID, metadata.
 - **matches:** lost report ID, found report ID, score, explanation codes, dismissed/active state, generated timestamp.
-- **claims:** report ID, claimant ID, status, evidence reference, decision actor, decision reason category, timestamps.
+- **claims:** report ID, claimant ID, status, evidence reference, decision actor, decision reason category, timestamps. Enforce at most one accepted claim per found report with a partial unique index; retain multiple pending claims and audit every state transition.
 - **claim_messages:** claim ID, sender ID, body, created timestamp; participants only.
 - **custody_events:** report ID, from/to custodian, event type, general location, actor, timestamp.
 - **handover_records:** claim ID, code hash/expiry/redemption state if used, party confirmations, timestamps.
@@ -297,7 +306,7 @@ Use database constraints and explicit status transitions. Avoid hard deletes for
 - Protect against spam, impersonation, enumeration, XSS, CSRF where relevant, and insecure direct-object references.
 - Minimize personal data collection.
 - Publish a plain-language privacy notice and independent-service disclaimer before public launch.
-- Define retention and deletion rules, including handling of account deletion, closed reports, claims, and audit records.
+- Define and document retention and deletion rules for every data category before the public pilot, including account deletion, closed/expired/withdrawn reports, claim evidence, uploaded files, messages, and audit records. Specify durations, responsible owner, deletion mechanism, and justified exceptions.
 - Provide a way to report impersonation, unsafe conduct, scams, and inappropriate content.
 - Do not expose private evidence to moderators by default; use least privilege and record sensitive access.
 
@@ -373,7 +382,9 @@ Use database constraints and explicit status transitions. Avoid hard deletes for
 
 ### Phase 5 — Hardening and pilot
 - Test authorization and privacy boundaries.
-- Test abuse, duplicate reports, competing claims, and custody changes.
+- Test abuse, duplicate reports, concurrent competing claim acceptance (including a database-level assertion that only one can succeed), and custody changes.
+- Test image upload processing with EXIF GPS/device metadata and verify the publicly served output has all embedded metadata removed; verify original uploads are not publicly accessible.
+- Verify retention/deletion jobs and user deletion/correction requests against the documented policy before the public pilot.
 - Test quota exhaustion, provider downtime, export, and restore.
 - Conduct accessibility and mobile usability checks.
 - Pilot with a small, voluntary student community.
@@ -410,6 +421,9 @@ The MVP is ready for a limited pilot when:
 13. Notification delivery failures do not block core workflows.
 14. No paid service or credit-card-backed usage is required to complete the MVP journey.
 15. Database export and restore steps are documented and tested.
+16. At most one claim can be accepted per found report, including under concurrent acceptance attempts; valid state transitions and audited withdrawal/reopening are enforced.
+17. A documented retention/deletion policy covering reports, evidence, photos, messages, accounts, and audit records is approved and implemented before the public pilot.
+18. Listing and evidence images are processed to remove embedded metadata, and tests confirm public outputs contain no EXIF/GPS/device metadata and originals are not publicly accessible.
 16. The product clearly states that it is independently operated and not an official college service.
 
 ## 16. Pilot metrics
@@ -437,7 +451,7 @@ These are intentionally unresolved until confirmed:
 - Initial campus scope and campus/location taxonomy.
 - Whether non-students may browse, report, or claim.
 - Whether phone verification is needed (avoid paid SMS).
-- Report retention and archive duration.
+- Report retention and archive durations must be decided and documented during Phase 0; they are not deferrable beyond the public pilot.
 - Which categories require stronger proof or special handling.
 - Whether browser push is worth its permission and platform limitations.
 - Whether any email provider can reliably send to arbitrary users within a true ₹0 setup.
