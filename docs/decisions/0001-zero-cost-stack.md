@@ -25,9 +25,10 @@ This record is a provider decision and test plan; it is **not** evidence that an
 | Auth | Supabase Auth Free | 50,000 monthly active users; social OAuth providers included | Open signup; no college-domain restriction or email verification requirement |
 | File storage | Supabase Storage Free | 1 GB storage; 50 MB maximum file size; 5 GB uncached egress and 5 GB cached egress per billing cycle | Optional photos only; resize/re-encode before upload; keep private evidence in a private bucket with strict authorization |
 
-Do not assume Supabase Free includes managed image transformations. Treat image processing as an application responsibility: keep uploads disabled until a server-side validation/re-encoding path and private-object access controls are implemented and tested. For the first development slice, text-only reports and claim evidence are acceptable.
 | Supabase availability | Free-plan operational caveat | Low-activity projects can be paused after a seven-day window; a few requests a day may help but are not a guarantee | Show a maintenance/unavailable state; retain export and restore steps |
 | Backups | Manual | Supabase Free has no automatic daily backups; database dumps do not include Storage object bytes | Export database and download object files separately; keep encrypted copies outside GitHub; test restore before pilot |
+
+Do not assume Supabase Free includes managed image transformations. Treat image processing as an application responsibility: keep uploads disabled until a server-side validation/re-encoding path and private-object access controls are implemented and tested. For the first development slice, text-only reports and claim evidence are acceptable.
 
 Supabase Free usage is tracked at the organization level for relevant quotas. The pricing page lists 5 GB uncached egress, 5 GB cached egress, and 1 GB file storage. If a Free organization exceeds a quota, Supabase provides a grace period and may then restrict service (including API requests returning HTTP 402) rather than bill Free-plan overages automatically. Restrictions can affect the projects in the organization. This is an availability failure, not a safe substitute for monitoring. Do not upgrade to clear a quota restriction.
 
