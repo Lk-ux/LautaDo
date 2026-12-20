@@ -1,3 +1,5 @@
+import './App.css'
+
 const roadmap = [
   {
     number: '01',
