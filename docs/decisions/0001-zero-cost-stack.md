@@ -21,8 +21,11 @@ This record is a provider decision and test plan; it is **not** evidence that an
 | Frontend | React + TypeScript + Vite | Already the provisional choice in `PLAN.md`; no separate hosted runtime required | Build static assets to `dist/`; keep secrets out of the browser bundle |
 | Static hosting | Cloudflare Pages Free | 500 builds/month; one concurrent build; 20-minute build timeout; 20,000 files/site; 25 MiB maximum asset; static-asset requests are free and unlimited | Use `pages.dev`; use GitHub integration; do not add Functions |
 | Database | Supabase Postgres Free | Two Free projects total (one can be used for development and one for production); 500 MB database per project; shared CPU (500 MB RAM) | Start with one project; keep schema in checked-in SQL migrations |
+| Database region | Supabase region selected at project creation | Mumbai (`ap-south-1`) is the preferred region for the initial PSIT/Kanpur audience; project region cannot be changed in place | Select deliberately before creating the production project; a later region change requires a new project and data migration |
 | Auth | Supabase Auth Free | 50,000 monthly active users; social OAuth providers included | Open signup; no college-domain restriction or email verification requirement |
 | File storage | Supabase Storage Free | 1 GB storage; 50 MB maximum file size; 5 GB uncached egress and 5 GB cached egress per billing cycle | Optional photos only; resize/re-encode before upload; keep private evidence in a private bucket with strict authorization |
+
+Do not assume Supabase Free includes managed image transformations. Treat image processing as an application responsibility: keep uploads disabled until a server-side validation/re-encoding path and private-object access controls are implemented and tested. For the first development slice, text-only reports and claim evidence are acceptable.
 | Supabase availability | Free-plan operational caveat | Low-activity projects can be paused after a seven-day window; a few requests a day may help but are not a guarantee | Show a maintenance/unavailable state; retain export and restore steps |
 | Backups | Manual | Supabase Free has no automatic daily backups; database dumps do not include Storage object bytes | Export database and download object files separately; keep encrypted copies outside GitHub; test restore before pilot |
 
@@ -44,8 +47,6 @@ Cloudflare Pages static assets are free and unlimited, but Pages Functions are b
 For External apps in Testing, the default behavior is a 100-test-user allowlist, tester warning, and seven-day authorization expiry (including refresh tokens). Google documents an explicit exception when the app requests only the basic identity scopes `openid`, `email`, and `profile` (also represented by `userinfo.email` and `userinfo.profile`): any Google account can authorize without being on the allowlist, users do not see the tester warning, and authorizations do not expire after seven days. This exception also applies when using Sign in with Google for authentication. It stops applying as soon as the app requests any additional OAuth scope. Google Workspace administrators and account-level security settings can still prevent authorization.
 
 For wider public production distribution, an External app can be published; basic identity scopes do not require sensitive/restricted-scope verification. Brand Verification is separate: Google says it is required for an External, Published app that wants to display a logo or display name on the consent screen. When Brand Verification is required, Google requires ownership verification of the domains associated with the app home page, privacy policy, terms, OAuth redirect URIs, and JavaScript origins. Do not infer that the basic-scope exception waives production branding/domain requirements. In LautaDo's proposed configuration, confirm whether the `pages.dev` app origin and the Supabase `supabase.co` callback can meet Google's exact authorized-domain verification requirements before relying on branded Google sign-in. An app published without verified branding may still be accessible with basic scopes, but its verified app name/logo will not be displayed; confirm the actual console status before launch.
-
-Important: Google distinguishes Testing access, sensitive-scope verification, and Brand Verification. Basic identity scopes can use the Testing-mode exception described above and do not trigger sensitive/restricted-scope verification. However, if LautaDo publishes an External app and wants the OAuth consent screen to display its app name or logo, Google's Brand Verification rules apply; these require ownership verification for all associated domains, including the app home page/privacy-policy/terms domains and OAuth redirect URI/JavaScript-origin domains. The Supabase Auth callback normally uses a shared `supabase.co` domain, and Cloudflare Pages uses `pages.dev`; LautaDo should not assume it can verify domains controlled by those providers. Treat branded Google OAuth as unconfirmed until the exact configured domains pass Google's verification flow. If the app is published without verified branding, the verified app name/logo will not be displayed. Do not buy a domain merely to satisfy this without a separate decision.
 
 ### No-email fallback
 
@@ -91,16 +92,29 @@ This is the fallback to investigate if Supabase's terms are unsuitable. D1 Free 
 | No paid API/domain/email/storage dependency | **Design decision only** — no live end-to-end test yet |
 | Pausing, quota exhaustion, missing automatic backup, and exit risks documented | **Documented** — restore/export rehearsal remains outstanding |
 
-### Required next steps to close Phase 0
+### Phase 0 exit gate — implementation unblocked
 
-1. Continue with Supabase Free as the preferred candidate. For LautaDo's public volunteer-run use, optionally request written clarification about the interaction between the Free-plan hobby/side-project guidance and Terms of Service Section 3(e). Do not infer that personal projects are prohibited or switch providers solely because of the broad wording.
+Phase 0 should establish that the chosen direction can be implemented without violating the ₹0 constraint. It should not require a complete disaster-recovery rehearsal before application development begins.
+
+1. Continue with Supabase Free as the preferred candidate. For LautaDo's public volunteer-run use, request written clarification about the interaction between the Free-plan hobby/side-project guidance and Terms of Service Section 3(e) before public launch. Do not infer that personal projects are prohibited or switch providers solely because of the broad wording.
 2. Create the provider accounts while staying on Free and verify that no payment method is required. Do not add a card.
 3. Build the smallest Vite PWA shell and deploy it to a `pages.dev` preview.
-4. Create the Supabase project; configure public signup and the selected auth provider. Test with a non-allowlisted Google account if Google is chosen; record the consent-screen status and any warnings. Test a non-Google fallback if Google cannot be published.
-5. Add one minimal test table and verify authorized/unauthorized reads and writes; verify private Storage objects are not public.
-6. Export a database dump and a Storage-object archive; restore them into a separate Free project and record the elapsed steps and any gaps.
+4. Create the Supabase project in the selected region; configure public signup and the selected auth provider. Test with a non-allowlisted Google account if Google is chosen; record the consent-screen status and any warnings. Test a non-Google fallback if Google cannot be published.
+5. Add a minimal test table and verify authorized and unauthorized reads/writes, including that private Storage objects are not publicly accessible if Storage is enabled.
 
-**Phase 0 is not complete until the live deployment, signup/sign-in, and backup/restore tests pass without a payment method.**
+**Phase 0 is complete when the provider accounts, static deployment, and at least one viable sign-in path have been demonstrated without a payment method, and the key product/security decisions in `PLAN.md` are documented.** This unblocks Phase 1; it does not authorize a public pilot.
+
+### Public-pilot readiness gate — required before real users depend on the service
+
+- Obtain written clarification from Supabase about LautaDo's public volunteer-run use, or select and validate an alternative provider if the answer is unsuitable.
+- Implement and test database authorization for all exposed tables and private object access.
+- Prove the one-accepted-claim-per-found-report invariant under concurrent attempts.
+- Define and implement retention, deletion, abuse reporting, moderation, and safe-handover procedures.
+- Keep uploads disabled until server-side validation, re-encoding/metadata removal, and private-original access controls pass tests.
+- Export a database dump and Storage-object archive; restore both into a separate Free project and document the procedure and gaps.
+- Verify quota, pause, downtime, and recovery behavior; retain a tested no-cost operating path.
+
+**A successful Phase 0 proof is not production approval. Do not invite a public pilot until the public-pilot readiness gate and the MVP acceptance criteria in `PLAN.md` are satisfied.**
 
 
 ## Primary-source references
