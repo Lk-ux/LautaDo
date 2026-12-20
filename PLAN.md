@@ -99,7 +99,7 @@ Future optional roles may include campus staff, department moderators, or design
 ### B. Report a found item
 
 1. User signs in and submits category, public description, found place or area, approximate date/time, and optional photo. The location may be on or off campus, may be entered as free text, and may be marked “Other / Unknown” when unavailable.
-2. The report qualifies when either there is a reasonable basis to believe the owner has a genuine PSIT connection, regardless of where the item was found, or the item was found in a context directly connected to PSIT, such as on campus, during a PSIT activity, or in the immediate campus vicinity. The owner does not need to be a PSIT member under the context-based route.
+2. The report qualifies when either there is a reasonable basis to believe the owner has a genuine PSIT connection, regardless of where the item was lost or found, or the loss or discovery occurred in a context directly connected to PSIT, such as on campus, during a PSIT activity, or in the immediate campus vicinity. For example, a visitor's item lost near campus may be reported even if a PSIT member finds it later elsewhere. The owner does not need to be a PSIT member under the context-based route.
 3. User records the current custody state and a safe, general collection arrangement. Do not publish a home address or personal phone number.
 4. User may record private identifying details to help distinguish the real owner.
 5. Report is published and matched against active lost reports after basic validation and abuse checks.
@@ -434,7 +434,7 @@ The MVP is ready for a limited pilot when:
 2. Anyone can browse public reports without an account.
 3. A signed-in community member can create, edit, and close a lost report.
 4. A signed-in community member can create and manage a found report with current custody information.
-5. Any kind of found item may be reported when either the owner has a genuine PSIT connection, regardless of finding location, or the item was found in a context directly connected to PSIT, including campus premises, PSIT activities, or the immediate campus vicinity; the owner need not be a PSIT member under the context-based route.
+5. Any kind of found item may be reported when either the owner has a genuine PSIT connection, regardless of where the item was lost or found, or the loss or discovery occurred in a context directly connected to PSIT, including campus premises, PSIT activities, or the immediate campus vicinity; the owner need not be a PSIT member under the context-based route. For example, a visitor's item lost near campus may be reported even if a PSIT member finds it later elsewhere.
 6. Any kind of lost item may be reported when either the owner has a genuine PSIT connection, regardless of loss location, or the loss occurred in a context directly connected to PSIT, including campus premises, PSIT activities, or the immediate campus vicinity; a visitor or other non-PSIT owner may therefore report and claim an item lost in a PSIT-related context.
 7. Reports with neither a reasonable person-based nor context-based PSIT connection are outside the MVP scope, even if the incident occurred somewhere in Kanpur.
 8. Anyone, including non-students and people reporting on someone else's behalf, can browse, submit eligible reports, and claim items using relevant private ownership evidence; student status or email verification is not proof of ownership.
