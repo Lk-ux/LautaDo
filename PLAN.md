@@ -15,7 +15,7 @@ The platform starts as an independent, unofficial service and must be useful wit
 ### Initial eligibility and community scope
 
 - Start with one community: PSIT Kanpur. Do not build multi-college administration for the MVP.
-- A found item is in scope when the finder has a reasonable, good-faith basis to believe it may belong to someone associated with PSIT. The place where it was found does not by itself include or exclude it.
+- Any kind of found item is in scope when the finder has a reasonable, good-faith basis to suspect that it may belong to someone associated with PSIT. There is no campus, commute, city, or other geographic boundary, and no closed item-category list for basic eligibility. The place where it was found does not by itself include or exclude it. Category-specific safety and ownership-evidence safeguards still apply.
 - The PSIT connection may involve a student, faculty or staff member, contractor, service provider, visitor, transport worker, passenger, or another person with a genuine connection to the PSIT community. This is illustrative, not a closed list.
 - Do not require the finder or potential owner to be a student, or require institutional proof merely to submit a report or claim.
 - Where the connection is not apparent, the platform may ask for a brief, non-sensitive explanation of the basis for the report. Do not ask users to publish private identity details or sensitive ownership evidence.
@@ -349,7 +349,7 @@ Use database constraints and explicit status transitions. Avoid hard deletes for
 ## 14. Development phases
 
 ### Phase 0 — Validate assumptions
-- Adopt the PSIT-centered eligibility rule: a found item is in scope when the finder has a reasonable, good-faith basis to believe it may belong to someone associated with PSIT, regardless of where it was found. It is not a general Kanpur lost-and-found service.
+- Adopt the PSIT-centered eligibility rule: any kind of found item is in scope when the finder has a reasonable, good-faith basis to suspect that it may belong to someone associated with PSIT, regardless of where it was found. There is no geographic or closed item-category eligibility boundary. It is not a general-purpose lost-and-found service for unrelated items; category-specific safety and ownership-evidence safeguards still apply.
 - Use open registration. Anyone may browse public reports and create an account; sign-in is required to report or claim. Do not require email verification, invite codes, or a college-domain address for the MVP.
 - Allow non-students to browse, report, and claim when the item meets the PSIT-connection rule.
 - Do not display public identity, student-status, or trust badges. Clearly distinguish authentication, email verification, institutional affiliation, and item ownership.
@@ -428,7 +428,7 @@ The MVP is ready for a limited pilot when:
 2. Anyone can browse public reports without an account.
 3. A signed-in community member can create, edit, and close a lost report.
 4. A signed-in community member can create and manage a found report with current custody information.
-5. A found item may be reported from any location when the finder has a reasonable, good-faith basis to believe it may belong to someone associated with PSIT; the finding location is not an eligibility boundary.
+5. Any kind of found item may be reported from any location when the finder has a reasonable, good-faith basis to suspect that it may belong to someone associated with PSIT; there is no geographic or closed item-category eligibility boundary.
 6. Reports with no reasonable PSIT connection are outside the MVP scope, even if found in Kanpur.
 7. Non-students can browse, report, and claim when the item meets the PSIT-connection rule.
 8. Public users cannot read private distinguishing details or claim evidence.
