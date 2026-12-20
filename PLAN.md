@@ -8,18 +8,22 @@
 
 ## 1. Product vision
 
-LautaDo helps people reconnect lost belongings when a finder has a reasonable, good-faith basis to believe an item may belong to someone associated with PSIT Kanpur. The initial community is PSIT, but eligibility is based on the reasonable PSIT connection—not where the item was lost or found. An item may be reported from campus, during a commute, or elsewhere. This is not a general Kanpur lost-and-found board: a report must have a plausible connection to someone in the PSIT community.
+LautaDo helps people reconnect lost belongings through incidents that have a reasonable connection to PSIT Kanpur. A report may qualify because the owner has a genuine connection to PSIT, regardless of where the item was lost or found, or because the loss or discovery happened on campus or in circumstances directly connected to visiting, using, or participating in PSIT activities. This also allows a visitor or other non-PSIT person to recover an item lost in a PSIT-related context. LautaDo is not a general Kanpur lost-and-found board: an unrelated item does not qualify merely because it was lost or found somewhere in Kanpur.
 
 The platform starts as an independent, unofficial service and must be useful without college endorsement, staff accounts, institutional SSO, or a college-operated lost-property desk. It coordinates discovery, claims, communication, and handover. It does not take physical custody of items, guarantee ownership, or represent itself as an official college service.
 
 ### Initial eligibility and community scope
 
 - Start with one community: PSIT Kanpur. Do not build multi-college administration for the MVP.
-- Any kind of found item is in scope when the finder has a reasonable, good-faith basis to suspect that it may belong to someone associated with PSIT. There is no campus, commute, city, or other geographic boundary, and no closed item-category list for basic eligibility. The place where it was found does not by itself include or exclude it. Category-specific safety and ownership-evidence safeguards still apply.
-- The PSIT connection may involve a student, faculty or staff member, contractor, service provider, visitor, transport worker, passenger, or another person with a genuine connection to the PSIT community. This is illustrative, not a closed list.
-- Do not require the finder or potential owner to be a student, or require institutional proof merely to submit a report or claim.
-- Where the connection is not apparent, the platform may ask for a brief, non-sensitive explanation of the basis for the report. Do not ask users to publish private identity details or sensitive ownership evidence.
-- Reports with no reasonable PSIT connection are outside the MVP scope, even if they were found in Kanpur. Do not use location as a substitute for the connection test.
+- A lost or found report is eligible when it has a reasonable PSIT connection through either the person involved or the circumstances of the incident:
+  1. **Person-based connection:** There is a reasonable, good-faith basis to believe the owner has a genuine connection to PSIT. The item may have been lost or found anywhere; no campus, commute, city, or other geographic boundary applies to this route.
+  2. **Context-based connection:** The item was lost or found on PSIT premises, during a PSIT-related event or activity, or in the immediate vicinity in circumstances directly connected to visiting, accessing, leaving, or using the campus. Under this route, the owner does not need to be associated with PSIT.
+- The context-based route includes visitors, parents, event attendees, transport passengers, and other non-PSIT people whose belongings are lost or found in a PSIT-related context. “Immediate vicinity” is assessed by the circumstances and direct connection to the campus, not by an arbitrary kilometre radius. Being somewhere in Kanpur, by itself, is not enough.
+- Any kind of item may be reported under either route; there is no closed item-category eligibility list. Category-specific safety, privacy, and ownership-evidence safeguards still apply.
+- Anyone may submit an eligible report, including on behalf of another person. Do not require the reporter, finder, or potential owner to be a student, or require institutional proof merely to submit a report or claim.
+- Ownership is assessed separately for each claim using relevant, private, item-specific evidence. Authentication, email verification, and institutional affiliation are not proof of ownership.
+- Where the PSIT connection is not apparent, the platform may ask for a brief, non-sensitive explanation of the person-based connection or incident circumstances. Do not ask users to publish private identity details or sensitive ownership evidence.
+- Reports with neither a reasonable person-based nor context-based PSIT connection are outside the MVP scope, even if they were lost or found in Kanpur.
 
 ### Product principles
 
@@ -60,7 +64,7 @@ The platform starts as an independent, unofficial service and must be useful wit
 ## 3. Users and roles
 
 ### Community member
-A registered user who can report lost/found items, browse public listings, submit claims, and participate in claim conversations.
+A registered user who can submit eligible lost/found reports, browse public listings, submit ownership claims, and participate in claim conversations. Report eligibility depends on the PSIT connection of the owner or the incident context, not on the reporter's student status.
 
 ### Finder / current custodian
 The person who found an item or is explicitly identified as currently holding it. They control coordination of the handover, subject to platform safety rules. A report must distinguish the original finder from the current custodian if custody changes.
@@ -84,26 +88,28 @@ Future optional roles may include campus staff, department moderators, or design
 ### A. Report a lost item
 
 1. User signs in.
-2. User submits item category, concise public description, colour/appearance, last-seen area, approximate date/time, and optional photo.
-3. User may add private distinguishing details that are not shown publicly.
-4. Report is published after basic validation and abuse checks.
+2. User submits item category, concise public description, colour/appearance, last-seen place or area, approximate date/time, and optional photo. The location may be on or off campus, may be entered as free text, and may be marked “Other / Unknown” when unavailable.
+3. The report qualifies when either the owner has a genuine PSIT connection, regardless of where the item was lost, or the loss occurred in a context directly connected to PSIT, such as a campus visit, PSIT activity, or the immediate campus vicinity. The owner does not need to be a PSIT member under the context-based route.
+4. User may add private distinguishing details that are not shown publicly.
+5. Report is published after basic validation, eligibility, and abuse checks.
 5. Matching runs against active found reports.
 6. The reporter receives an in-app notification and, when configured and available at zero cost, an email notification for plausible matches.
 7. Reporter opens a potential match and submits a claim with private evidence.
 
 ### B. Report a found item
 
-1. User signs in and submits category, public description, found area, approximate date/time, and optional photo.
-2. User records the current custody state and a safe, general collection arrangement. Do not publish a home address or personal phone number.
-3. User may record private identifying details to help distinguish the real owner.
-4. Report is published and matched against active lost reports.
+1. User signs in and submits category, public description, found place or area, approximate date/time, and optional photo. The location may be on or off campus, may be entered as free text, and may be marked “Other / Unknown” when unavailable.
+2. The report qualifies when either there is a reasonable basis to believe the owner has a genuine PSIT connection, regardless of where the item was found, or the item was found in a context directly connected to PSIT, such as on campus, during a PSIT activity, or in the immediate campus vicinity. The owner does not need to be a PSIT member under the context-based route.
+3. User records the current custody state and a safe, general collection arrangement. Do not publish a home address or personal phone number.
+4. User may record private identifying details to help distinguish the real owner.
+5. Report is published and matched against active lost reports after basic validation and abuse checks.
 5. Potential claimants submit private ownership evidence.
 6. Finder reviews evidence and communicates with the claimant.
 7. Finder and claimant arrange a safe public handover.
 
 ### C. Claim and handover
 
-1. Claimant selects a found report and submits evidence privately.
+1. Any person, including a visitor or someone acting on the owner's behalf, may select a found report and submit relevant ownership evidence privately. The claimant does not need a PSIT affiliation; the report must be eligible and the claim is assessed on its evidence.
 2. Finder receives a notification and reviews the claim.
 3. Finder may ask follow-up questions through a claim-scoped private conversation.
 4. Finder accepts or rejects the claim, recording a reason category. Rejection must not expose private evidence.
@@ -124,7 +130,7 @@ A finder may voluntarily deposit an item at a public, authorized location or tra
 - Short title (required)
 - Public description (required)
 - Colour / visible characteristics (optional)
-- Last-seen place or area (required when known; allow free-text locations outside PSIT and "Other / Unknown")
+- Last-seen place or area (required when known; allow free-text locations inside or outside PSIT and “Other / Unknown” when unavailable)
 - Approximate date/time last seen (required, allow approximate/unknown)
 - Photo (optional)
 - Private distinguishing details (optional)
@@ -137,7 +143,7 @@ A finder may voluntarily deposit an item at a public, authorized location or tra
 - Short title (required)
 - Public description (required)
 - Colour / visible characteristics (optional)
-- Found place or area (required when known; allow free-text locations outside PSIT and "Other / Unknown")
+- Found place or area (required when known; allow free-text locations inside or outside PSIT and “Other / Unknown” when unavailable)
 - Approximate date/time found (required, allow approximate/unknown)
 - Photo (optional)
 - Private identifying details (optional)
@@ -165,7 +171,7 @@ Candidate signals:
 - Category compatibility (strong signal)
 - Text similarity between title and public description
 - Colour / visible characteristics
-- Location proximity or context when meaningful; location is a matching signal, not an eligibility boundary
+- Location proximity or context when meaningful; location may help establish context-based PSIT eligibility, but is not a universal geographic boundary or proof of ownership
 - Date/time proximity
 - Optional compatible attributes
 
@@ -349,9 +355,9 @@ Use database constraints and explicit status transitions. Avoid hard deletes for
 ## 14. Development phases
 
 ### Phase 0 — Validate assumptions
-- Adopt the PSIT-centered eligibility rule: any kind of found item is in scope when the finder has a reasonable, good-faith basis to suspect that it may belong to someone associated with PSIT, regardless of where it was found. There is no geographic or closed item-category eligibility boundary. It is not a general-purpose lost-and-found service for unrelated items; category-specific safety and ownership-evidence safeguards still apply.
+- Adopt the two-route PSIT connection rule for both lost and found reports: an item qualifies when its owner has a genuine PSIT connection, regardless of where it was lost or found, or when the loss/finding occurred on campus, during a PSIT-related event or activity, or in the immediate vicinity in circumstances directly connected to visiting, accessing, leaving, or using campus. The context-based route includes non-PSIT owners such as visitors and parents. No arbitrary kilometre radius or closed item-category eligibility list applies; category-specific safety, privacy, and ownership-evidence safeguards still apply.
 - Use open registration. Anyone may browse public reports and create an account; sign-in is required to report or claim. Do not require email verification, invite codes, or a college-domain address for the MVP.
-- Allow non-students to browse, report, and claim when the item meets the PSIT-connection rule.
+- Allow anyone, including non-students and people reporting on someone else's behalf, to browse, submit eligible reports, and claim items using private, item-specific ownership evidence. A claimant's PSIT affiliation is not required.
 - Do not display public identity, student-status, or trust badges. Clearly distinguish authentication, email verification, institutional affiliation, and item ownership.
 - Keep two account roles for the MVP: Community Member and Moderator / Platform Operator. Finder and current custodian are report-level responsibilities, not account roles.
 - Use flexible locations: configured categories and standalone places, optional parent-child relationships, free-text locations outside campus, and Other / Unknown. Do not require a campus-only location hierarchy.
@@ -428,9 +434,10 @@ The MVP is ready for a limited pilot when:
 2. Anyone can browse public reports without an account.
 3. A signed-in community member can create, edit, and close a lost report.
 4. A signed-in community member can create and manage a found report with current custody information.
-5. Any kind of found item may be reported from any location when the finder has a reasonable, good-faith basis to suspect that it may belong to someone associated with PSIT; there is no geographic or closed item-category eligibility boundary.
-6. Reports with no reasonable PSIT connection are outside the MVP scope, even if found in Kanpur.
-7. Non-students can browse, report, and claim when the item meets the PSIT-connection rule.
+5. Any kind of found item may be reported when either the owner has a genuine PSIT connection, regardless of finding location, or the item was found in a context directly connected to PSIT, including campus premises, PSIT activities, or the immediate campus vicinity; the owner need not be a PSIT member under the context-based route.
+6. Any kind of lost item may be reported when either the owner has a genuine PSIT connection, regardless of loss location, or the loss occurred in a context directly connected to PSIT, including campus premises, PSIT activities, or the immediate campus vicinity; a visitor or other non-PSIT owner may therefore report and claim an item lost in a PSIT-related context.
+7. Reports with neither a reasonable person-based nor context-based PSIT connection are outside the MVP scope, even if the incident occurred somewhere in Kanpur.
+8. Anyone, including non-students and people reporting on someone else's behalf, can browse, submit eligible reports, and claim items using relevant private ownership evidence; student status or email verification is not proof of ownership.
 8. Public users cannot read private distinguishing details or claim evidence.
 9. Users can browse and filter reports on a narrow mobile screen, including reports with free-text or unknown locations.
 10. The system suggests candidate matches without claiming certainty or treating location as proof of eligibility.
@@ -487,7 +494,7 @@ A deferred decision is not automatically a future task. Keep the simpler MVP app
 | Email delivery provider | No email-dependent workflow; use in-app notifications first | A reliable sender and genuinely free quota are not yet validated | Decide before implementing email notifications in Phase 4 | Project operator |
 | Official WhatsApp API | Voluntary share links only | Eligibility, onboarding, and ongoing charges are not MVP assumptions | Revisit only if an affordable, eligible path and user demand are established | Project operator |
 
-The following decisions are settled for the MVP and must not remain listed as open alternatives: one initial PSIT community; the PSIT-connection eligibility test independent of finding location; open registration without mandatory email verification; non-student access; no public identity/trust badges; and the two-role account model.
+The following decisions are settled for the MVP and must not remain listed as open alternatives: one initial PSIT community; eligibility through either a person-based PSIT connection or a PSIT-related incident context; no arbitrary geographic radius for the context-based route; open registration without mandatory email verification; non-student access; no public identity/trust badges; and the two-role account model.
 
 ## 18. Risks and mitigations
 
