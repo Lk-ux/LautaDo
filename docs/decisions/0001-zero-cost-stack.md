@@ -8,7 +8,7 @@
 
 Use **React + TypeScript + Vite** for the PWA and **Cloudflare Pages Free** for static hosting. Use the Pages `*.pages.dev` address initially. Keep the site static: do not add Pages Functions, Workers, or other runtime code to the hosting project.
 
-**Supabase Free is the preferred database/auth/storage candidate, not yet an unconditional production approval.** Its Postgres model fits the relational data model and database-enforced claim invariant in `PLAN.md`. Before production use, the operator must confirm that Supabase's current Terms of Service are appropriate for this independently operated community service, and complete the account/no-payment-method check. If either condition fails, do not upgrade or add a payment method; revisit the Cloudflare D1/R2 option below.
+**Supabase Free remains the preferred database/auth/storage candidate.** Its Postgres model fits the relational data model and database-enforced claim invariant in `PLAN.md`. Supabase explicitly markets Free for hobby projects and experiments, and its Knowledge Base recommends Free for hosted Postgres side projects. That means a personal project is not, on its face, excluded from the Free plan. There is, however, wording to clarify: Section 3(e) of the current Terms of Service describes the service as primarily for business/professional use and asks customers to represent that their use relates to a trade, business, craft, or profession rather than as a consumer. Those official statements are difficult to reconcile for a purely personal or volunteer-run public community service. This is an ambiguity, not evidence that Supabase prohibits all personal projects. Continue to treat Supabase Free as the preferred candidate; for LautaDo's public non-commercial use, seek written clarification from Supabase before public launch if practical. Do not switch providers solely because of the generic wording, and do not upgrade or add a payment method to resolve the question.
 
 Use Supabase Auth with public registration. Google OAuth is the first social-login test candidate, using only `openid`, `email`, and `profile`. Do not request Google Drive, Contacts, or other sensitive/restricted scopes. Google's published-app and domain-ownership rules mean Google sign-in is not yet approved for production on provider subdomains. If that blocks public launch, evaluate GitHub OAuth (which requires users to have GitHub accounts) or email/password with email confirmation disabled. The latter avoids an email-sending dependency but does not provide email-based password recovery until a genuinely free SMTP path is validated.
 
@@ -51,11 +51,11 @@ Supabase Auth supports email/password without requiring email confirmation. If G
 
 ## Commercial terms, eligibility, and payment risk
 
-- **Supabase commercial/eligibility caveat:** the live Supabase Terms of Service describe the services as primarily for business and professional use, and state that the customer uses them for purposes relating to a trade, business, craft, or profession rather than as a consumer. The Free pricing page separately describes the plan as suitable for hobby projects. Because LautaDo is an independent community project, the operator should read the terms and obtain written clarification from Supabase if the use does not clearly fit the business/professional wording. Do not treat the pricing page alone as a legal determination.
+- **Supabase personal/side-project guidance versus Terms wording:** Supabase's pricing page calls Free suitable for hobby projects/experiments and passion projects/simple websites, and its Knowledge Base explicitly recommends Free for hosted Postgres side projects. Section 3(e) of the current Terms of Service nevertheless describes the platform as primarily for business/professional use and contains a customer representation that use is for a trade, business, craft, or profession, not as a consumer. Read together, the official materials are inconsistent or at least unclear for a volunteer-run public community service such as LautaDo. This should not be summarized as 'personal projects cannot use Supabase Free'; Supabase expressly promotes Free for personal-style hobby and side projects. For LautaDo, obtain written clarification if practical before public launch, but do not treat the Terms wording alone as a confirmed prohibition or switch providers solely on that basis.
 - **Cloudflare terms:** the reviewed Self-Serve Subscription Agreement does not state a non-commercial-only restriction for Pages in the sections reviewed, but Free Services may be withdrawn at Cloudflare's discretion and are supplied without a service guarantee. The Acceptable Use Policy applies. This is not an SLA or a promise that the Free tier is permanent.
 - **Card/account eligibility:** current pricing/docs establish that the selected plans have $0 tiers, but they do not conclusively establish that every new account in every region can complete signup without a payment method. That must be checked in the actual account setup. Stop if either provider requires a payment method for the intended free setup; do not enter one just to proceed. No education credit or trial credit is assumed.
 - **No surprise bills:** keep Supabase organizations on Free and do not purchase add-ons. Do not enable Workers Paid, Pages Functions, Supabase custom domains, paid SMTP, or Firebase Blaze. A Free-tier quota breach should result in degraded service, not an automatic upgrade.
-- **Commercial-use conclusion:** Cloudflare's Free service remains subject to its AUP and the right to withdraw Free Services. Supabase's business/professional-use wording is the material outstanding contract question. No legal advice is provided by this record.
+- **Commercial-use conclusion:** Cloudflare's Free service remains subject to its AUP and the right to withdraw Free Services. Supabase's hobby/side-project guidance and Section 3(e) wording should both be considered; the mismatch warrants clarification for LautaDo but does not establish that personal projects are forbidden. No legal advice is provided by this record.
 
 ## Alternatives considered
 
@@ -77,13 +77,13 @@ This is the fallback to investigate if Supabase's terms are unsuitable. D1 Free 
 | Provider lock-in | Keep SQL migrations, use standard Postgres, avoid Supabase-only features unless justified; document object-key mapping |
 | Google OAuth production approval | Use basic scopes only; complete brand/domain verification; test a non-allowlisted account after publishing; do not treat Testing as production approval |
 | No email sender | Keep email optional; no account activation, claim, or recovery flow may depend on email until a sender is tested |
-| Free-tier legal/availability changes | Re-check provider terms and quotas before pilot and periodically; retain export/restore and migration notes |
+| Supabase hobby-project guidance and Terms wording are not fully aligned | Treat Free as suitable for hobby/side projects per Supabase's pricing/KB; request clarification for LautaDo's public volunteer use if practical; retain export/restore and migration notes |
 
 ## Acceptance-test status
 
 | Acceptance criterion | Status as of 2026-12-20 |
 |---|---|
-| Provider decision and current free-tier limits documented | **Partially complete** — see this record; Supabase terms suitability and account eligibility still need operator confirmation |
+| Provider decision and current free-tier limits documented | **Documented** — Supabase Free is explicitly positioned for hobby/side projects; its broader Terms wording is flagged for clarification for LautaDo's public non-commercial use |
 | Test deployment without payment | **Not run** — repository currently has no application code or deployment configuration |
 | Public signup and sign-in proven | **Not run** — no application, Supabase project, or OAuth client credentials are present |
 | No paid API/domain/email/storage dependency | **Design decision only** — no live end-to-end test yet |
@@ -91,7 +91,7 @@ This is the fallback to investigate if Supabase's terms are unsuitable. D1 Free 
 
 ### Required next steps to close Phase 0
 
-1. Confirm the Supabase Terms of Service are suitable for the operator's intended use; otherwise stop and choose the Cloudflare D1/R2 route or a text-only Firebase Spark pilot.
+1. Continue with Supabase Free as the preferred candidate. For LautaDo's public volunteer-run use, optionally request written clarification about the interaction between the Free-plan hobby/side-project guidance and Terms of Service Section 3(e). Do not infer that personal projects are prohibited or switch providers solely because of the broad wording.
 2. Create the provider accounts while staying on Free and verify that no payment method is required. Do not add a card.
 3. Build the smallest Vite PWA shell and deploy it to a `pages.dev` preview.
 4. Create the Supabase project; configure public signup and the selected auth provider. Test with a non-allowlisted Google account if Google is chosen; record the consent-screen status and any warnings. Test a non-Google fallback if Google cannot be published.
@@ -109,7 +109,8 @@ Provider limits and terms were checked on 2026-12-20. Re-check them before launc
 - [Supabase free project pausing](https://supabase.com/docs/guides/platform/free-project-pausing) — inactivity and restore behavior.
 - [Supabase Free-plan backups FAQ](https://supabase.com/kb/faqs/platform/free-plan-backups) — manual CLI backup guidance.
 - [Supabase egress usage and quota handling](https://supabase.com/docs/guides/platform/manage-your-usage/egress) — free quotas, grace period, restriction behavior.
-- [Supabase Terms of Service](https://supabase.com/terms) — intended-use and customer representations.
+- [Supabase Terms of Service, Section 3(e)](https://supabase.com/terms) — broad business/professional-use and non-consumer representation; read alongside the Free-plan hobby/side-project guidance.
+- [Supabase KB: free hosted Postgres for a side project](https://supabase.com/kb/faqs/platform/free-postgres-for-side-projects) — Supabase explicitly recommends Free for side projects.
 - [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/) — builds, deployment retention, file count, and asset size.
 - [Cloudflare Pages Functions pricing](https://developers.cloudflare.com/pages/functions/pricing/) — static requests versus Functions billing.
 - [Cloudflare Workers pricing and limits](https://developers.cloudflare.com/workers/platform/pricing/) — Free and Paid plan distinction.
