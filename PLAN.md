@@ -1,16 +1,25 @@
 # LautaDo — Project Plan
 
 > **Status:** Planning  
-> **Product direction:** Independent, student-run campus lost-and-found platform  
+> **Product direction:** Independent, community-operated lost-and-found service for the PSIT community  
 > **Hard constraint:** ₹0 operating budget; no paid services or mandatory spending  
 > **Initial delivery:** Mobile-friendly website / installable PWA  
 > **Builder:** One-person project
 
 ## 1. Product vision
 
-LautaDo helps people in a college community reconnect lost belongings with their owners. It starts as an independent, unofficial service and must be useful without college endorsement, staff accounts, institutional SSO, or a college-operated lost-property desk.
+LautaDo helps people reconnect lost belongings when a finder has a reasonable, good-faith basis to believe an item may belong to someone associated with PSIT Kanpur. The initial community is PSIT, but eligibility is based on the reasonable PSIT connection—not where the item was lost or found. An item may be reported from campus, during a commute, or elsewhere. This is not a general Kanpur lost-and-found board: a report must have a plausible connection to someone in the PSIT community.
 
-The platform coordinates discovery, claims, communication, and handover. It does not take physical custody of items, guarantee ownership, or represent itself as an official college service.
+The platform starts as an independent, unofficial service and must be useful without college endorsement, staff accounts, institutional SSO, or a college-operated lost-property desk. It coordinates discovery, claims, communication, and handover. It does not take physical custody of items, guarantee ownership, or represent itself as an official college service.
+
+### Initial eligibility and community scope
+
+- Start with one community: PSIT Kanpur. Do not build multi-college administration for the MVP.
+- A found item is in scope when the finder has a reasonable, good-faith basis to believe it may belong to someone associated with PSIT. The place where it was found does not by itself include or exclude it.
+- The PSIT connection may involve a student, faculty or staff member, contractor, service provider, visitor, transport worker, passenger, or another person with a genuine connection to the PSIT community. This is illustrative, not a closed list.
+- Do not require the finder or potential owner to be a student, or require institutional proof merely to submit a report or claim.
+- Where the connection is not apparent, the platform may ask for a brief, non-sensitive explanation of the basis for the report. Do not ask users to publish private identity details or sensitive ownership evidence.
+- Reports with no reasonable PSIT connection are outside the MVP scope, even if they were found in Kanpur. Do not use location as a substitute for the connection test.
 
 ### Product principles
 
@@ -62,8 +71,13 @@ Initially the builder. Can review abuse reports, hide listings, suspend accounts
 ### Future institutional roles
 Future optional roles may include campus staff, department moderators, or designated lost-property custodians. None is required for MVP.
 
-### Identity language
-Email or Google account verification proves control of an account, not current enrollment at a college. Do not display a "verified student" badge unless enrollment is independently verified through an approved institutional process. During the unofficial phase, college affiliation is self-declared.
+### Identity and verification language
+
+- Authentication establishes that a person can access an account through the configured sign-in provider. It does not establish control of a separately entered email address unless that address is verified.
+- Email verification establishes control of an email address; it does not establish PSIT enrollment, institutional affiliation, trustworthiness, or ownership of an item.
+- No student-enrollment verification process is approved for the MVP. College affiliation may be self-declared but must not be presented as independently verified.
+- Do not display public identity, student-status, or trust badges in the MVP.
+- Ownership is assessed separately for each claim using relevant evidence. Account or email verification is never a substitute for ownership evidence.
 
 ## 4. Core user journeys
 
@@ -110,7 +124,7 @@ A finder may voluntarily deposit an item at a public, authorized location or tra
 - Short title (required)
 - Public description (required)
 - Colour / visible characteristics (optional)
-- Last-seen campus area (required; choose from configured locations or "Other")
+- Last-seen place or area (required when known; allow free-text locations outside PSIT and "Other / Unknown")
 - Approximate date/time last seen (required, allow approximate/unknown)
 - Photo (optional)
 - Private distinguishing details (optional)
@@ -123,7 +137,7 @@ A finder may voluntarily deposit an item at a public, authorized location or tra
 - Short title (required)
 - Public description (required)
 - Colour / visible characteristics (optional)
-- Found campus area (required)
+- Found place or area (required when known; allow free-text locations outside PSIT and "Other / Unknown")
 - Approximate date/time found (required, allow approximate/unknown)
 - Photo (optional)
 - Private identifying details (optional)
@@ -151,7 +165,7 @@ Candidate signals:
 - Category compatibility (strong signal)
 - Text similarity between title and public description
 - Colour / visible characteristics
-- Campus-area proximity using a maintained location hierarchy
+- Location proximity or context when meaningful; location is a matching signal, not an eligibility boundary
 - Date/time proximity
 - Optional compatible attributes
 
@@ -273,11 +287,11 @@ If a free service pauses, reaches quota, or becomes unavailable:
 
 Keep the initial schema relational and modest. Exact columns and constraints will be finalized during implementation.
 
-- **profiles:** user ID, display name, email/provider identity reference, self-declared campus affiliation, account status, created/updated timestamps.
-- **campuses:** ID, name, status, configuration. Start with one configured campus if appropriate, but avoid hard-coding a college name.
-- **locations:** ID, campus ID, name, parent location ID, active flag.
+- **profiles:** user ID, display name, email/provider identity reference, optional self-declared PSIT connection, account status, created/updated timestamps. Self-declared affiliation is not verification.
+- **campuses:** ID, name, status, configuration. Configure PSIT Kanpur as the initial community; keep the model extensible without building multi-college administration for the MVP.
+- **locations:** ID, optional campus ID, category, name/description, optional parent location ID, active flag. Support standalone locations and places outside campus; a strict campus/building/floor/room hierarchy is not required.
 - **items:** ID, category, normalized attributes where useful, created timestamp.
-- **reports:** ID, item ID, report type (lost/found), reporter ID, public title/description, location ID, approximate event time, status, current custodian ID for found reports, created/updated/expiry timestamps.
+- **reports:** ID, item ID, report type (lost/found), reporter ID, public title/description, optional configured location ID plus a safe free-text/normalized location description, approximate event time, status, current custodian ID for found reports, created/updated/expiry timestamps.
 - **report_private_details:** report ID, owner/reporter ID, private distinguishing details; strict row-level access.
 - **report_photos:** report ID, storage object key, visibility, uploader ID, metadata.
 - **matches:** lost report ID, found report ID, score, explanation codes, dismissed/active state, generated timestamp.
@@ -335,14 +349,18 @@ Use database constraints and explicit status transitions. Avoid hard deletes for
 ## 14. Development phases
 
 ### Phase 0 — Validate assumptions
-- Confirm initial campus/community scope.
-- Choose registration policy (open verified-email, invite code, or college-domain restriction).
+- Adopt the PSIT-centered eligibility rule: a found item is in scope when the finder has a reasonable, good-faith basis to believe it may belong to someone associated with PSIT, regardless of where it was found. It is not a general Kanpur lost-and-found service.
+- Use open registration. Anyone may browse public reports and create an account; sign-in is required to report or claim. Do not require email verification, invite codes, or a college-domain address for the MVP.
+- Allow non-students to browse, report, and claim when the item meets the PSIT-connection rule.
+- Do not display public identity, student-status, or trust badges. Clearly distinguish authentication, email verification, institutional affiliation, and item ownership.
+- Keep two account roles for the MVP: Community Member and Moderator / Platform Operator. Finder and current custodian are report-level responsibilities, not account roles.
+- Use flexible locations: configured categories and standalone places, optional parent-child relationships, free-text locations outside campus, and Other / Unknown. Do not require a campus-only location hierarchy.
 - Test Google OAuth or another free authentication path.
 - Verify current free-tier limits and deployment eligibility.
-- Define categories, campus locations, safety guidance, and retention policy.
+- Define item categories, handover safety guidance, and the retention policy before the public pilot.
 - Write user stories and acceptance criteria.
 
-**Exit criteria:** a documented MVP scope and a tested path to sign in and deploy without payment.
+**Exit criteria:** the decisions above are documented, public wording clearly states the independent operating model and verification limits, and there is a tested path to sign in and deploy without payment.
 
 ### Phase 1 — Foundation
 - Create repository structure and development conventions.
@@ -406,25 +424,30 @@ Only prioritize based on pilot evidence:
 
 The MVP is ready for a limited pilot when:
 
-1. A user can register/sign in through the selected no-cost method.
-2. A member can create, edit, and close a lost report.
-3. A member can create and manage a found report with current custody information.
-4. Public users cannot read private distinguishing details or claim evidence.
-5. Users can browse and filter reports on a narrow mobile screen.
-6. The system suggests candidate matches without claiming certainty.
-7. A claimant can submit private evidence.
-8. Only the claimant and finder/current custodian can access the claim conversation, except narrowly authorized moderation access.
-9. A finder can accept or reject a claim with an auditable decision.
-10. Both parties can confirm a handover; one-sided confirmation is not shown as completed.
-11. No workflow requires college staff.
-12. Users can report abuse and the operator can moderate.
-13. Notification delivery failures do not block core workflows.
-14. No paid service or credit-card-backed usage is required to complete the MVP journey.
-15. Database export and restore steps are documented and tested.
-16. At most one claim can be accepted per found report, including under concurrent acceptance attempts; valid state transitions and audited withdrawal/reopening are enforced.
-17. A documented retention/deletion policy covering reports, evidence, photos, messages, accounts, and audit records is approved and implemented before the public pilot.
-18. Listing and evidence images are processed to remove embedded metadata, and tests confirm public outputs contain no EXIF/GPS/device metadata and originals are not publicly accessible.
-16. The product clearly states that it is independently operated and not an official college service.
+1. A user can register/sign in through the selected no-cost method; email verification is not mandatory.
+2. Anyone can browse public reports without an account.
+3. A signed-in community member can create, edit, and close a lost report.
+4. A signed-in community member can create and manage a found report with current custody information.
+5. A found item may be reported from any location when the finder has a reasonable, good-faith basis to believe it may belong to someone associated with PSIT; the finding location is not an eligibility boundary.
+6. Reports with no reasonable PSIT connection are outside the MVP scope, even if found in Kanpur.
+7. Non-students can browse, report, and claim when the item meets the PSIT-connection rule.
+8. Public users cannot read private distinguishing details or claim evidence.
+9. Users can browse and filter reports on a narrow mobile screen, including reports with free-text or unknown locations.
+10. The system suggests candidate matches without claiming certainty or treating location as proof of eligibility.
+11. A claimant can submit private evidence.
+12. Only the claimant and finder/current custodian can access the claim conversation, except narrowly authorized moderation access.
+13. A finder can accept or reject a claim with an auditable decision.
+14. Both parties can confirm a handover; one-sided confirmation is not shown as completed.
+15. No workflow requires college staff, institutional SSO, or college endorsement.
+16. Users can report abuse and the operator can moderate.
+17. The product does not display public identity, student-status, or trust badges.
+18. Notification delivery failures do not block report submission, claim submission, or handover updates.
+19. No paid service or credit-card-backed usage is required to complete the MVP journey.
+20. Database export and restore steps are documented and tested.
+21. At most one claim can be accepted per found report, including under concurrent acceptance attempts; valid state transitions and audited withdrawal/reopening are enforced.
+22. A documented retention/deletion policy covering reports, evidence, photos, messages, accounts, and audit records is approved and implemented before the public pilot.
+23. Listing and evidence images are processed to remove embedded metadata, and tests confirm public outputs contain no EXIF/GPS/device metadata and originals are not publicly accessible.
+24. The product clearly states that it is independently operated and not an official PSIT service.
 
 ## 16. Pilot metrics
 
@@ -442,20 +465,29 @@ Measure outcomes, not vanity metrics:
 
 Define denominators carefully. For example, a recovery rate should use eligible found reports in a fixed cohort, not all reports ever created.
 
-## 17. Open decisions
+## 17. Deferred decisions and remaining open decisions
 
-These are intentionally unresolved until confirmed:
+A deferred decision is not automatically a future task. Keep the simpler MVP approach unless the stated trigger occurs. Deferred items must not postpone security, privacy, moderation, or retention safeguards required before the public pilot.
 
-- Registration: open verified account, invite code, or college-domain restriction.
-- Authentication: Google OAuth or another verified no-cost option.
-- Initial campus scope and campus/location taxonomy.
-- Whether non-students may browse, report, or claim.
-- Whether phone verification is needed (avoid paid SMS).
-- Report retention and archive durations must be decided and documented during Phase 0; they are not deferrable beyond the public pilot.
-- Which categories require stronger proof or special handling.
-- Whether browser push is worth its permission and platform limitations.
-- Whether any email provider can reliably send to arbitrary users within a true ₹0 setup.
-- Whether official WhatsApp API onboarding is available and affordable (not an MVP assumption).
+| Decision | MVP approach | Why it is deferred | Revisit / decision point | Owner |
+|---|---|---|---|---|
+| Mandatory email verification | Do not require it | Adds signup friction and is not needed for the core in-app recovery journey | Revisit if account abuse, recovery, or communication problems demonstrate a concrete need | Project operator |
+| Phone verification | Do not require it | Avoids unnecessary collection and paid SMS dependency | Revisit only if a demonstrated abuse or account-security problem cannot be handled more simply | Project operator |
+| Student or institutional verification | No verification process or public student-status badge | No approved enrollment-check process or institutional relationship exists | Revisit if a formal institutional relationship or clearly justified need emerges | Project operator |
+| Multi-college administration | Configure one PSIT community | No second community is ready to use the service | Revisit when another community is ready to pilot LautaDo | Project operator |
+| Advanced moderation and fraud detection | Basic report hiding, abuse reporting, and account suspension | Complex systems add maintenance before abuse patterns are known | Revisit when actual abuse exceeds what the operator can reasonably handle | Project operator |
+| Reputation scores and public trust badges | Do not display them | Account and email verification do not establish trustworthiness or ownership | Revisit only if evidence shows a genuine need and a fair, defensible design is available | Project operator |
+| Detailed location hierarchy and exhaustive catalogue | Categories, standalone locations, optional parent-child relationships, free-text locations, and Other / Unknown | A strict campus hierarchy does not fit all real-world places and is not needed to test the core journey | Revisit if users repeatedly struggle to describe or find locations | Project operator |
+| Additional notification channels and automation | Build only the in-app functionality needed for the core journey | External channels add cost, consent, deliverability, and maintenance concerns | Revisit after the core report-to-return workflow is working and users demonstrate a need | Project operator |
+| Special workflows for particular item categories | General claim and handover process, with stronger evidence and cautious handling for valuable or sensitive items | Separate workflows should be driven by observed risks | Review category safeguards before the public pilot; add dedicated workflows only where the risk justifies them | Project operator |
+| More sophisticated matching | Deterministic, explainable matching | Real usage is needed to evaluate missed and irrelevant matches | Revisit after pilot data is sufficient to assess precision and missed matches | Project operator |
+| Authentication provider | Select and test a no-cost provider; do not make email verification a product requirement | Provider setup, eligibility, and operational reliability need validation | Decide before Phase 1 authentication implementation | Project operator |
+| Report, evidence, and account retention periods | Document and implement a retention/deletion policy before the public pilot | Exact periods depend on the data categories and operational needs | Decide before the public pilot; this is a release requirement, not an optional future enhancement | Project operator |
+| Browser push | In-app notifications first | Browser support and permission prompts may not justify the added work | Revisit after the core notification flow is tested on target mobile browsers | Project operator |
+| Email delivery provider | No email-dependent workflow; use in-app notifications first | A reliable sender and genuinely free quota are not yet validated | Decide before implementing email notifications in Phase 4 | Project operator |
+| Official WhatsApp API | Voluntary share links only | Eligibility, onboarding, and ongoing charges are not MVP assumptions | Revisit only if an affordable, eligible path and user demand are established | Project operator |
+
+The following decisions are settled for the MVP and must not remain listed as open alternatives: one initial PSIT community; the PSIT-connection eligibility test independent of finding location; open registration without mandatory email verification; non-student access; no public identity/trust badges; and the two-role account model.
 
 ## 18. Risks and mitigations
 
