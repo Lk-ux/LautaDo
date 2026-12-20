@@ -20,13 +20,13 @@ This record is a provider decision and test plan; it is **not** evidence that an
 |---|---|---|---|
 | Frontend | React + TypeScript + Vite | Already the provisional choice in `PLAN.md`; no separate hosted runtime required | Build static assets to `dist/`; keep secrets out of the browser bundle |
 | Static hosting | Cloudflare Pages Free | 500 builds/month; one concurrent build; 20-minute build timeout; 20,000 files/site; 25 MiB maximum asset; static-asset requests are free and unlimited | Use `pages.dev`; use GitHub integration; do not add Functions |
-| Database | Supabase Postgres Free | Two active Free projects across organizations where the account is an owner/admin; 500 MB database per project; shared CPU (500 MB RAM) | Start with one project; keep schema in checked-in SQL migrations |
+| Database | Supabase Postgres Free | Two Free projects total (one can be used for development and one for production); 500 MB database per project; shared CPU (500 MB RAM) | Start with one project; keep schema in checked-in SQL migrations |
 | Auth | Supabase Auth Free | 50,000 monthly active users; social OAuth providers included | Open signup; no college-domain restriction or email verification requirement |
-| File storage | Supabase Storage Free | 1 GB storage; 5 GB uncached egress and 5 GB cached egress per billing cycle | Optional photos only; resize/re-encode before upload; keep private evidence in a private bucket with strict authorization |
+| File storage | Supabase Storage Free | 1 GB storage; 50 MB maximum file size; 5 GB uncached egress and 5 GB cached egress per billing cycle | Optional photos only; resize/re-encode before upload; keep private evidence in a private bucket with strict authorization |
 | Supabase availability | Free-plan operational caveat | Low-activity projects can be paused after a seven-day window; a few requests a day may help but are not a guarantee | Show a maintenance/unavailable state; retain export and restore steps |
 | Backups | Manual | Supabase Free has no automatic daily backups; database dumps do not include Storage object bytes | Export database and download object files separately; keep encrypted copies outside GitHub; test restore before pilot |
 
-Supabase Free quotas are shared at organization level for egress and storage. The pricing page lists 5 GB uncached egress, 5 GB cached egress, and 1 GB file storage. Exceeding Free quotas does not create automatic paid overage while the organization remains on Free: Supabase provides a grace period, then may restrict API access (including HTTP 402) until usage drops or the plan changes. That is an availability failure, not a safe substitute for monitoring. Do not upgrade to clear a quota restriction.
+Supabase Free usage is tracked at the organization level for relevant quotas. The pricing page lists 5 GB uncached egress, 5 GB cached egress, and 1 GB file storage. If a Free organization exceeds a quota, Supabase provides a grace period and may then restrict service (including API requests returning HTTP 402) rather than bill Free-plan overages automatically. Restrictions can affect the projects in the organization. This is an availability failure, not a safe substitute for monitoring. Do not upgrade to clear a quota restriction.
 
 Cloudflare Pages static assets are free and unlimited, but Pages Functions are billed as Workers. Workers Paid starts at US$5/month; the Free Workers allowance is 100,000 requests/day with 10 ms CPU per request. Avoid Functions entirely for the initial static site. If a future feature needs server-side logic, assess it explicitly before enabling it.
 
@@ -41,7 +41,7 @@ Cloudflare Pages static assets are free and unlimited, but Pages Functions are b
 5. Allow the `pages.dev` production origin and localhost only where needed; remove temporary origins before launch.
 6. Test a new Google account that is not on the test-user allowlist, plus an existing account, sign-out, refresh, and return-to-app redirect.
 
-Google's current OAuth overview says External apps in Testing normally restrict access to allowlisted test users, but there is an exception for apps requesting only the basic identity scopes above. In Testing, users still see a testing warning. A Published/External/Unverified app can be accessed by any Google account; its app name and logo are not shown. The 100-user cap applies to the unverified-app case when sensitive/restricted scopes are requested.
+While the consent screen is in Testing, only Google accounts explicitly added as test users can sign in. Testing also carries a tester warning, a user cap, and limited refresh-token lifetime; using only basic identity scopes does not remove the Testing-mode test-user restriction. For production, publish the External app. Sign in with Google using only basic identity scopes does not trigger sensitive/restricted-scope review, but production still requires brand verification and the domains used by the homepage, privacy policy, terms, redirect URIs, and JavaScript origins must be verified as domains the operator owns or is authorized to use. Do not confuse avoiding sensitive-scope verification with avoiding all Google production verification.
 
 Important: Google's production verification guidance requires ownership verification for domains associated with the home page, privacy policy, terms, redirect URIs, and JavaScript origins. Supabase's standard callback is on a shared `supabase.co` domain. A provider subdomain therefore does not by itself prove that branded production Google OAuth is acceptable. Verify the exact consent-screen configuration before relying on Google login; do not buy a domain merely to satisfy this without a separate decision.
 
@@ -65,7 +65,7 @@ Firebase Spark does not require payment information to start most Firebase featu
 
 ### Cloudflare D1 + R2
 
-This is the fallback to investigate if Supabase's terms are unsuitable. D1 Free includes 5 million rows read/day, 100,000 rows written/day, and 5 GB total storage. R2 Standard Free includes 10 GB-month storage, 1 million Class A operations/month, 10 million Class B operations/month, and free internet egress. D1/R2 remove the relational BaaS dependency, but the project would need to implement and maintain authentication, authorization, private-object delivery, data validation, and the image-processing pipeline itself. R2's `r2.dev` public URL is rate-limited and intended for development, not production. This is materially more engineering and security work for a solo maintainer, so it is not the first choice.
+This is the fallback to investigate if Supabase's terms are unsuitable. D1 Free includes 5 million rows read/day, 100,000 rows written/day, 5 GB total storage, and 10 databases; the Workers Free runtime has a 100,000 requests/day quota. R2 Standard Free includes 10 GB-month storage, 1 million Class A operations/month, 10 million Class B operations/month, and free internet egress. R2 is metered beyond its free allowances, so this is not approved until payment-method eligibility and a hard no-charge operating process are verified in the account; do not assume R2 overages are automatically blocked. D1/R2 remove the relational BaaS dependency, but the project would need to implement and maintain authentication, authorization, private-object delivery, data validation, and the image-processing pipeline itself. R2's r2.dev public URL is rate-limited and intended for development, not production; a production custom domain would also conflict with the no-paid-domain target unless a domain were already available. This is materially more engineering and security work for a solo maintainer, so it is not the first choice.
 
 ## Risks and mitigations
 
@@ -75,7 +75,7 @@ This is the fallback to investigate if Supabase's terms are unsuitable. D1 Free 
 | Quota exhaustion can restrict requests | Monitor usage; resize images; cap uploads; cache public content; degrade gracefully |
 | No automatic database backups | Make periodic encrypted CLI dumps; export Storage object bytes separately; run a restore rehearsal |
 | Provider lock-in | Keep SQL migrations, use standard Postgres, avoid Supabase-only features unless justified; document object-key mapping |
-| Google OAuth domain verification | Use basic scopes only; test with a non-allowlisted account; do not treat Testing as production approval |
+| Google OAuth production approval | Use basic scopes only; complete brand/domain verification; test a non-allowlisted account after publishing; do not treat Testing as production approval |
 | No email sender | Keep email optional; no account activation, claim, or recovery flow may depend on email until a sender is tested |
 | Free-tier legal/availability changes | Re-check provider terms and quotas before pilot and periodically; retain export/restore and migration notes |
 
@@ -99,3 +99,26 @@ This is the fallback to investigate if Supabase's terms are unsuitable. D1 Free 
 6. Export a database dump and a Storage-object archive; restore them into a separate Free project and record the elapsed steps and any gaps.
 
 **Phase 0 is not complete until the live deployment, signup/sign-in, and backup/restore tests pass without a payment method.**
+
+
+## Primary-source references
+
+Provider limits and terms were checked on 2026-12-20. Re-check them before launch because free tiers and contractual terms can change.
+
+- [Supabase pricing](https://supabase.com/pricing) — project count, database, MAU, egress, storage, backups, pause period.
+- [Supabase free project pausing](https://supabase.com/docs/guides/platform/free-project-pausing) — inactivity and restore behavior.
+- [Supabase Free-plan backups FAQ](https://supabase.com/kb/faqs/platform/free-plan-backups) — manual CLI backup guidance.
+- [Supabase egress usage and quota handling](https://supabase.com/docs/guides/platform/manage-your-usage/egress) — free quotas, grace period, restriction behavior.
+- [Supabase Terms of Service](https://supabase.com/terms) — intended-use and customer representations.
+- [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/) — builds, deployment retention, file count, and asset size.
+- [Cloudflare Pages Functions pricing](https://developers.cloudflare.com/pages/functions/pricing/) — static requests versus Functions billing.
+- [Cloudflare Workers pricing and limits](https://developers.cloudflare.com/workers/platform/pricing/) — Free and Paid plan distinction.
+- [Google OAuth production policy compliance](https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance) — scope review, domain ownership, production homepage requirements.
+- [Google Sign in brand verification requirements](https://developers.google.com/identity/verification/authentication-policy-compliance) — authentication-only branding and domain verification.
+- [Google sensitive-scope verification](https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification) — Testing-mode restrictions and production review guidance.
+- [Firebase Spark and Blaze plans](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans) — no-payment-information claim, quota shutoff, and billing-plan behavior.
+- [Cloud Storage for Firebase billing requirements](https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024) — Blaze requirement for default-bucket access.
+- [Cloud Firestore free quota](https://firebase.google.com/docs/firestore/pricing) — storage, read/write/delete, and egress allowances.
+- [Cloudflare D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/) — Free request and storage quotas.
+- [Cloudflare R2 pricing](https://developers.cloudflare.com/r2/pricing/) — free storage/operation quotas and pay-as-you-go rates.
+- [Cloudflare R2 public buckets](https://developers.cloudflare.com/r2/buckets/public-buckets/) — public r2.dev is for non-production use.
