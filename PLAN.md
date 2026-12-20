@@ -92,9 +92,9 @@ Future optional roles may include campus staff, department moderators, or design
 3. The report qualifies when either the owner has a genuine PSIT connection, regardless of where the item was lost, or the loss occurred in a context directly connected to PSIT, such as a campus visit, PSIT activity, or the immediate campus vicinity. The owner does not need to be a PSIT member under the context-based route.
 4. User may add private distinguishing details that are not shown publicly.
 5. Report is published after basic validation, eligibility, and abuse checks.
-5. Matching runs against active found reports.
-6. The reporter receives an in-app notification and, when configured and available at zero cost, an email notification for plausible matches.
-7. Reporter opens a potential match and submits a claim with private evidence.
+6. Matching runs against active found reports.
+7. The reporter receives an in-app notification and, when configured and available at zero cost, an email notification for plausible matches.
+8. Reporter opens a potential match and submits a claim with private evidence.
 
 ### B. Report a found item
 
@@ -103,9 +103,9 @@ Future optional roles may include campus staff, department moderators, or design
 3. User records the current custody state and a safe, general collection arrangement. Do not publish a home address or personal phone number.
 4. User may record private identifying details to help distinguish the real owner.
 5. Report is published and matched against active lost reports after basic validation and abuse checks.
-5. Potential claimants submit private ownership evidence.
-6. Finder reviews evidence and communicates with the claimant.
-7. Finder and claimant arrange a safe public handover.
+6. Potential claimants submit private ownership evidence.
+7. Finder reviews evidence and communicates with the claimant.
+8. Finder and claimant arrange a safe public handover.
 
 ### C. Claim and handover
 
@@ -360,7 +360,7 @@ Use database constraints and explicit status transitions. Avoid hard deletes for
 - Allow anyone, including non-students and people reporting on someone else's behalf, to browse, submit eligible reports, and claim items using private, item-specific ownership evidence. A claimant's PSIT affiliation is not required.
 - Do not display public identity, student-status, or trust badges. Clearly distinguish authentication, email verification, institutional affiliation, and item ownership.
 - Keep two account roles for the MVP: Community Member and Moderator / Platform Operator. Finder and current custodian are report-level responsibilities, not account roles.
-- Use flexible locations: configured categories and standalone places, optional parent-child relationships, free-text locations outside campus, and Other / Unknown. Do not require a campus-only location hierarchy.
+- Use flexible locations: configured categories and standalone places, optional parent-child relationships, free-text locations inside or outside campus, and Other / Unknown. Do not require a campus-only location hierarchy.
 - Test Google OAuth or another free authentication path.
 - Verify current free-tier limits and deployment eligibility.
 - Define item categories, handover safety guidance, and the retention policy before the public pilot.
@@ -438,23 +438,23 @@ The MVP is ready for a limited pilot when:
 6. Any kind of lost item may be reported when either the owner has a genuine PSIT connection, regardless of loss location, or the loss occurred in a context directly connected to PSIT, including campus premises, PSIT activities, or the immediate campus vicinity; a visitor or other non-PSIT owner may therefore report and claim an item lost in a PSIT-related context.
 7. Reports with neither a reasonable person-based nor context-based PSIT connection are outside the MVP scope, even if the incident occurred somewhere in Kanpur.
 8. Anyone, including non-students and people reporting on someone else's behalf, can browse, submit eligible reports, and claim items using relevant private ownership evidence; student status or email verification is not proof of ownership.
-8. Public users cannot read private distinguishing details or claim evidence.
-9. Users can browse and filter reports on a narrow mobile screen, including reports with free-text or unknown locations.
-10. The system suggests candidate matches without claiming certainty or treating location as proof of eligibility.
-11. A claimant can submit private evidence.
-12. Only the claimant and finder/current custodian can access the claim conversation, except narrowly authorized moderation access.
-13. A finder can accept or reject a claim with an auditable decision.
-14. Both parties can confirm a handover; one-sided confirmation is not shown as completed.
-15. No workflow requires college staff, institutional SSO, or college endorsement.
-16. Users can report abuse and the operator can moderate.
-17. The product does not display public identity, student-status, or trust badges.
-18. Notification delivery failures do not block report submission, claim submission, or handover updates.
-19. No paid service or credit-card-backed usage is required to complete the MVP journey.
-20. Database export and restore steps are documented and tested.
-21. At most one claim can be accepted per found report, including under concurrent acceptance attempts; valid state transitions and audited withdrawal/reopening are enforced.
-22. A documented retention/deletion policy covering reports, evidence, photos, messages, accounts, and audit records is approved and implemented before the public pilot.
-23. Listing and evidence images are processed to remove embedded metadata, and tests confirm public outputs contain no EXIF/GPS/device metadata and originals are not publicly accessible.
-24. The product clearly states that it is independently operated and not an official PSIT service.
+9. Public users cannot read private distinguishing details or claim evidence.
+10. Users can browse and filter reports on a narrow mobile screen, including reports with free-text or unknown locations.
+11. The system suggests candidate matches without claiming certainty or treating location as proof of ownership.
+12. A claimant can submit private evidence.
+13. Only the claimant and finder/current custodian can access the claim conversation, except narrowly authorized moderation access.
+14. A finder can accept or reject a claim with an auditable decision.
+15. Both parties can confirm a handover; one-sided confirmation is not shown as completed.
+16. No workflow requires college staff, institutional SSO, or college endorsement.
+17. Users can report abuse and the operator can moderate.
+18. The product does not display public identity, student-status, or trust badges.
+19. Notification delivery failures do not block report submission, claim submission, or handover updates.
+20. No paid service or credit-card-backed usage is required to complete the MVP journey.
+21. Database export and restore steps are documented and tested.
+22. At most one claim can be accepted per found report, including under concurrent acceptance attempts; valid state transitions and audited withdrawal/reopening are enforced.
+23. A documented retention/deletion policy covering reports, evidence, photos, messages, accounts, and audit records is approved and implemented before the public pilot.
+24. Listing and evidence images are processed to remove embedded metadata, and tests confirm public outputs contain no EXIF/GPS/device metadata and originals are not publicly accessible.
+25. The product clearly states that it is independently operated and not an official PSIT service.
 
 ## 16. Pilot metrics
 
