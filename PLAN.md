@@ -363,7 +363,7 @@ Use database constraints and explicit status transitions. Avoid hard deletes for
 - Use flexible locations: configured categories and standalone places, optional parent-child relationships, free-text locations inside or outside campus, and Other / Unknown. Do not require a campus-only location hierarchy.
 - Test Google OAuth or another free authentication path.
 - Verify current free-tier limits and deployment eligibility.
-- Define item categories, handover safety guidance, and the retention policy before the public pilot.
+- Adopt the item taxonomy, configured-location rules, claim evidence guidance, safe-handover rules, and proposed retention schedule in [the Item Taxonomy, Safety and Data-Retention Policy](docs/policies/item-safety-privacy-retention.md). The Project Operator must explicitly approve the retention periods, and deletion controls must be implemented and tested before the public pilot.
 - Write user stories and acceptance criteria.
 
 **Exit criteria:** the decisions above are documented, public wording clearly states the independent operating model and verification limits, and there is a tested path to sign in and deploy without payment.
@@ -452,7 +452,7 @@ The MVP is ready for a limited pilot when:
 20. No paid service or credit-card-backed usage is required to complete the MVP journey.
 21. Database export and restore steps are documented and tested.
 22. At most one claim can be accepted per found report, including under concurrent acceptance attempts; valid state transitions and audited withdrawal/reopening are enforced.
-23. A documented retention/deletion policy covering reports, evidence, photos, messages, accounts, and audit records is approved and implemented before the public pilot.
+23. The retention/deletion schedule in [the Item Taxonomy, Safety and Data-Retention Policy](docs/policies/item-safety-privacy-retention.md) is explicitly approved by the Project Operator and implemented/tested for reports, evidence, photos, messages, accounts, backups, and audit records before the public pilot.
 24. Listing and evidence images are processed to remove embedded metadata, and tests confirm public outputs contain no EXIF/GPS/device metadata and originals are not publicly accessible.
 25. The product clearly states that it is independently operated and not an official PSIT service.
 
